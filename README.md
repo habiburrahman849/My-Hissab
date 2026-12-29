@@ -6,7 +6,33 @@ A simple Android diary for everyday income and expenses in Pakistani rupees. My 
 
 This repository contains the Flutter implementation, version `1.0.0+1`. It is separate from the native Android APK implementation and does not import a Rozana database.
 
-## What you can do
+## Version and development status
+
+Updated 29 December 2026.
+
+| Track | Version | Availability |
+| --- | --- | --- |
+| Flutter source | `1.0.0+1` | Editable source in this repository |
+| Native Android test APK | `2.3` (version code 5) | Latest produced native preview; its editable source is not yet in this repository |
+| Accounts and wallet redesign | `2.4+` | Proposed design and engineering roadmap, not a released build |
+
+The native test build is a **separate implementation**, not a compiled release of the Flutter source in this repository. Its build notes describe a green dashboard, seven-day income/expense charts, monthly category breakdown, searchable loan records and repayment tracking, read-only transaction history, local backup and private balance display. Physical-device upgrade testing has not been verified here.
+
+The native v2.2 and v2.3 APK manifest metadata both show package `pk.futurewala.myhissab` and the same embedded signing certificate fingerprint; their version codes are 4 and 5 respectively. APK archive integrity checks passed. This is not a full Android signature verification or a test of a real ledger migration. No native APK or signing keys are committed here.
+
+**Important for existing installations:** Do not uninstall the app or clear its data to upgrade. First create a separate local ledger backup from the installed app's backup feature. Proceed only when Android offers an in-place update with the original signing identity, and verify records and totals afterwards. If Android refuses the update, stop and keep the original installation. Do not install the Flutter build over a native ledger on the assumption that both implementations are compatible.
+
+### Proposed next version (design only)
+
+- Manually tracked cash, bank and mobile-wallet accounts, with a balance and statement for each account.
+- Record internal transfers as linked movements; keep principal transfers separate from income and expenses and count a transfer fee once.
+- On-device recent-entry suggestions and per-account low-balance alerts, with no automatic transaction recording or live banking access.
+- Optional PIN and Android biometrics, independent from the backup recovery mechanism.
+- Local-first storage with optional encrypted backup to the user's own Google Drive, subject to implementation, permission review, and a successful new-device restore test. No developer-hosted financial database is planned.
+
+These are specifications, not existing functionality. Preserve legacy records, IDs, loans and repayments through additive, tested migration. Keep unassigned historical transactions visible, never overwrite user data, and use integer paisa across accounting calculations. Require a signed in-place upgrade test with fictional populated records before any release. The proposed backup must be encrypted and authenticated on-device before upload, independently reviewed, and verified on restore before claiming end-to-end encryption.
+
+## What the Flutter source can do
 
 - Record income and expenses in PKR with a title, category, date and amount.
 - See today's net change and the latest eight transactions on Home.
